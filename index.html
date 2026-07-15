@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perú Educa - Plataforma Educativa Inteligente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        peruRed: {
+                            50: '#fef2f2',
+                            500: '#D32F2F',
+                            600: '#B71C1C',
+                            700: '#9A1B1B'
+                        },
+                        academicBlue: {
+                            500: '#1565C0',
+                            600: '#0D47A1'
+                        },
+                        successGreen: {
+                            500: '#43A047',
+                            600: '#2E7D32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-zinc-950 text-gray-800 dark:text-gray-100 min-h-screen transition-colors duration-300">
+
+    <!-- APP WRAPPER: Responsive layout con barra lateral para pantallas grandes y barra de pestañas para móvil -->
+    <div id="app" class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- SIDEBAR (Desktop) -->
+        <aside id="desktop-sidebar" class="hidden md:flex flex-col w-64 bg-white dark:bg-zinc-900 border-r border-gray-200 dark:border-zinc-800 shrink-0 transition-colors duration-300">
+            <div class="p-6 flex items-center gap-3 border-b border-gray-100 dark:border-zinc-800">
+                <div class="bg-peruRed-500 text-white p-2 rounded-xl flex items-center justify-center w-10 h-10 shadow-lg shadow-peruRed-500/25 animate-pulse">
+                    <span class="font-bold text-xl">🇵🇪</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-tight text-peruRed-500 dark:text-peruRed-500">Perú Educa</h1>
+                    <span class="text-xs text-gray-400 dark:text-zinc-500 font-medium">Plataforma Inteligente</span>
+                </div>
+            </div>
+
+            <!-- Navegación de la barra lateral -->
+            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+                <p class="text-[10px] font-bold tracking-wider text-gray-400 dark:text-zinc-500 uppercase px-3 mb-2">Principal</p>
+                
+                <button onclick="navigate('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Dashboard</span>
+                </button>
+                
+                <button onclick="navigate('courses')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="courses">
+                    <i class="fa-solid fa-book-open text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Cursos</span>
+                </button>
+
+                <button onclick="navigate('tutor-ia')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="tutor-ia">
+                    <i class="fa-solid fa-robot text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span class="flex-1 text-left">Tutor IA</span>
+                    <span class="bg-red-100 text-peruRed-500 text-[10px] font-bold px-1.5 py-0.5 rounded-full dark:bg-peruRed-500/10 dark:text-peruRed-500">24/7</span>
+                </button>
+
+                <p class="text-[10px] font-bold tracking-wider text-gray-400 dark:text-zinc-500 uppercase px-3 pt-4 mb-2">Herramientas</p>
+
+                <button onclick="navigate('live-classes')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="live-classes">
+                    <i class="fa-solid fa-video text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Clases en Vivo</span>
+                </button>
+
+                <button onclick="navigate('calendar')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="calendar">
+                    <i class="fa-solid fa-calendar-days text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Calendario</span>
+                </button>
+
+                <button onclick="navigate('becas')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="becas">
+                    <i class="fa-solid fa-graduation-cap text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Media Beca</span>
+                </button>
+
+                <button onclick="navigate('ranking')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="ranking">
+                    <i class="fa-solid fa-trophy text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Ranking</span>
+                </button>
+
+                <button onclick="navigate('certificados')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="certificados">
+                    <i class="fa-solid fa-certificate text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Mis Certificados</span>
+                </button>
+
+                <p class="text-[10px] font-bold tracking-wider text-gray-400 dark:text-zinc-500 uppercase px-3 pt-4 mb-2">Ayuda & Soporte</p>
+
+                <button onclick="navigate('config')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="config">
+                    <i class="fa-solid fa-gear text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Configuración</span>
+                </button>
+
+                <button onclick="navigate('support')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group hover:bg-gray-50 dark:hover:bg-zinc-800/50" data-target="support">
+                    <i class="fa-solid fa-circle-question text-lg text-gray-400 group-hover:text-peruRed-500 transition-colors"></i>
+                    <span>Soporte Técnico</span>
+                </button>
+            </nav>
+
+            <!-- Perfil / Sesión inferior -->
+            <div class="p-4 border-t border-gray-100 dark:border-zinc-800 flex items-center justify-between gap-3 bg-gray-50 dark:bg-zinc-900/50">
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigate('perfil')">
+                    <div class="relative">
+                        <img id="user-avatar-side" src="https://placehold.co/100x100/1565C0/ffffff?text=WQ" alt="Avatar Wilder" class="w-9 h-9 rounded-full object-cover ring-2 ring-peruRed-500/20">
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white dark:border-zinc-900 rounded-full"></span>
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs font-semibold leading-none text-gray-900 dark:text-zinc-100" id="user-name-side">Wilder Quispe</p>
+                        <span class="text-[10px] text-gray-400 dark:text-zinc-500">Estudiante</span>
+                    </div>
+                </div>
+                <button onclick="openLogoutModal()" class="text-gray-400 hover:text-peruRed-500 transition-colors p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="flex-1 flex flex-col min-h-screen overflow-hidden">
+            
+            <!-- HEADER (Top Navbar) -->
+            <header id="app-header" class="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 px-6 py-4 flex items-center justify-between z-30 transition-colors duration-300">
+                <!-- Mobile Logo and Menu toggle -->
+                <div class="flex items-center gap-3 md:hidden">
+                    <div class="bg-peruRed-500 text-white p-2 rounded-xl flex items-center justify-center w-8 h-8">
+                        <span class="font-bold text-sm">🇵🇪</span>
+                    </div>
+                    <span class="font-bold text-md tracking-tight">Perú Educa</span>
+                </div>
+
+                <div class="hidden md:flex items-center gap-2">
+                    <span id="breadcrumb-parent" class="text-xs text-gray-400 font-medium">Estudiante</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] text-gray-300"></i>
+                    <span id="breadcrumb-current" class="text-xs font-semibold text-peruRed-500">Dashboard</span>
+                </div>
+
+                <!-- Stats, Alerts and Theme switch -->
+                <div class="flex items-center gap-3 md:gap-5 ml-auto">
+                    <!-- Racha Días -->
+                    <div class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-500/10 px-2.5 py-1 rounded-full text-amber-600 dark:text-amber-400 cursor-pointer" onclick="navigate('ranking')">
+                        <i class="fa-solid fa-fire text-sm animate-bounce"></i>
+                        <span class="text-xs font-bold" id="header-streak">12 Días</span>
+                    </div>
+
+                    <!-- Estrellas / Puntos -->
+                    <div class="flex items-center gap-1.5 bg-blue-50 dark:bg-blue-500/10 px-2.5 py-1 rounded-full text-blue-600 dark:text-blue-400 cursor-pointer" onclick="navigate('ranking')">
+                        <i class="fa-solid fa-star text-sm"></i>
+                        <span class="text-xs font-bold" id="header-points">980 XP</span>
+                    </div>
+
+                    <!-- Notificaciones -->
+                    <button onclick="navigate('notifications')" class="relative text-gray-500 dark:text-zinc-400 hover:text-peruRed-500 transition-colors p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800">
+                        <i class="fa-solid fa-bell text-lg"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-peruRed-500 rounded-full ring-2 ring-white dark:ring-zinc-900"></span>
+                    </button>
+
+                    <!-- Toggle Light/Dark Theme -->
+                    <button onclick="toggleDarkMode()" class="text-gray-500 dark:text-zinc-400 hover:text-peruRed-500 transition-colors p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800">
+                        <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-lg hidden dark:block"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- PANTALLAS (DIVS CONTENEDORES) -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-6" id="screens-container">
+                
+                <!-- 1. SPLASH SCREEN -->
+                <div id="screen-splash" class="screen flex flex-col items-center justify-center min-h-[75vh] py-12 text-center">
+                    <div class="mb-8 relative">
+                        <div class="absolute inset-0 bg-peruRed-500/20 rounded-full blur-xl animate-ping scale-150"></div>
+                        <div class="bg-gradient-to-br from-peruRed-500 to-peruRed-700 text-white w-28 h-28 rounded-3xl flex items-center justify-center text-5xl shadow-2xl shadow-peruRed-500/40 relative z-10 animate-bounce">
+                            🇵🇪
+                        </div>
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-peruRed-500 mb-2">PERÚ EDUCA</h1>
+                    <p class="text-gray-500 dark:text-zinc-400 max-w-sm mb-8 text-sm">Educación inteligente y accesible para todo el territorio peruano.</p>
+                    <div class="flex items-center gap-2 bg-gray-100 dark:bg-zinc-900 px-4 py-2 rounded-full border border-gray-200/50 dark:border-zinc-800">
+                        <i class="fa-solid fa-circle-notch animate-spin text-peruRed-500"></i>
+                        <span class="text-xs font-semibold text-gray-500 dark:text-zinc-400">Iniciando plataforma...</span>
+                    </div>
+                </div>
+
+                <!-- 2. BIENVENIDA (WELCOME SCREEN) -->
+                <div id="screen-welcome" class="screen hidden max-w-md mx-auto py-8">
+                    <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 border border-gray-100 dark:border-zinc-800 shadow-xl transition-all">
+                        <div class="text-center mb-8">
+                            <img src="https://placehold.co/600x400/D32F2F/FFFFFF?text=Bienvenido+Estudiante" alt="Ilustración Estudiantil" class="w-full h-40 object-cover rounded-2xl mb-6 shadow-sm">
+                            <h2 class="text-2xl font-bold text-gray-900 dark:text-zinc-50 mb-2">¡Bienvenido a Perú Educa!</h2>
+                            <p class="text-sm text-gray-500 dark:text-zinc-400">La mayor plataforma escolar inteligente con profesores profesionales y Tutor IA.</p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <button onclick="navigate('register')" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-peruRed-500/25 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-user-plus"></i> Registrarse sin Costo
+                            </button>
+                            <button onclick="navigate('login')" class="w-full bg-white dark:bg-zinc-800 hover:bg-gray-50 dark:hover:bg-zinc-700/80 border border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-zinc-200 font-semibold py-3.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                            </button>
+                        </div>
+                        
+                        <p class="text-[10px] text-center text-gray-400 dark:text-zinc-500 mt-6 leading-relaxed">
+                            Al continuar, aceptas nuestros términos de servicio y políticas de privacidad diseñados para la protección del menor.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. REGISTRO (SIGN UP) -->
+                <div id="screen-register" class="screen hidden max-w-md mx-auto py-8">
+                    <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 border border-gray-100 dark:border-zinc-800 shadow-xl">
+                        <button onclick="navigate('welcome')" class="mb-6 flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-peruRed-500 transition-colors">
+                            <i class="fa-solid fa-chevron-left"></i> Volver
+                        </button>
+                        <h2 class="text-2xl font-bold mb-1">Crea tu cuenta</h2>
+                        <p class="text-xs text-gray-400 dark:text-zinc-500 mb-6">Completa tus datos reales para validar tus futuros certificados oficiales.</p>
+                        
+                        <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-1.5 uppercase">Nombres y Apellidos</label>
+                                <input type="text" id="reg-name" required placeholder="Ejem: Wilder Quispe Mendoza" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-1.5 uppercase">Correo Electrónico</label>
+                                <input type="email" id="reg-email" required placeholder="wilder.quispe@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-1.5 uppercase">Contraseña</label>
+                                <input type="password" id="reg-pass" required placeholder="Mínimo 8 caracteres" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-1.5 uppercase">Nivel Educativo</label>
+                                <select id="reg-level" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                                    <option value="Primaria">Primaria (1ro - 6to)</option>
+                                    <option value="Secundaria" selected>Secundaria (1ro - 5to)</option>
+                                    <option value="Pre-U">Preuniversitario (Postulantes)</option>
+                                    <option value="Superior">Educación Superior</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-1.5 uppercase">Departamento</label>
+                                <select id="reg-region" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                                    <option value="Huancavelica">Huancavelica</option>
+                                    <option value="Cusco">Cusco</option>
+                                    <option value="Lima">Lima</option>
+                                    <option value="Arequipa">Arequipa</option>
+                                    <option value="Ayacucho">Ayacucho</option>
+                                    <option value="Puno">Puno</option>
+                                </select>
+                            </div>
+                            
+                            <div class="flex items-start gap-2.5 pt-2">
+                                <input type="checkbox" required id="reg-terms" class="mt-1 rounded text-peruRed-500 focus:ring-peruRed-500">
+                                <label for="reg-terms" class="text-xs text-gray-400 dark:text-zinc-500">Acepto las condiciones, el reglamento escolar y el uso ético del Tutor Inteligente.</label>
+                            </div>
+
+                            <button type="submit" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-peruRed-500/25 mt-4">
+                                Registrarse Ahora
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 4. INICIO DE SESIÓN (LOG IN) -->
+                <div id="screen-login" class="screen hidden max-w-md mx-auto py-8">
+                    <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 border border-gray-100 dark:border-zinc-800 shadow-xl">
+                        <button onclick="navigate('welcome')" class="mb-6 flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-peruRed-500 transition-colors">
+                            <i class="fa-solid fa-chevron-left"></i> Volver
+                        </button>
+                        <h2 class="text-2xl font-bold mb-1">Bienvenido de nuevo</h2>
+                        <p class="text-xs text-gray-400 dark:text-zinc-500 mb-6">Ingresa tus datos para continuar con tus lecciones.</p>
+                        
+                        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-1.5 uppercase">Correo Electrónico</label>
+                                <input type="email" id="login-email" required placeholder="wilder.quispe@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 uppercase">Contraseña</label>
+                                    <button type="button" onclick="navigate('recovery')" class="text-xs text-academicBlue-500 hover:underline">¿La olvidaste?</button>
+                                </div>
+                                <input type="password" id="login-pass" required placeholder="Ingresa tu contraseña" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-peruRed-500/25 mt-4">
+                                Iniciar Sesión
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 5. RECUPERAR CONTRASEÑA -->
+                <div id="screen-recovery" class="screen hidden max-w-md mx-auto py-8">
+                    <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 border border-gray-100 dark:border-zinc-800 shadow-xl">
+                        <button onclick="navigate('login')" class="mb-6 flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-peruRed-500 transition-colors">
+                            <i class="fa-solid fa-chevron-left"></i> Volver al Login
+                        </button>
+                        <h2 class="text-2xl font-bold mb-2">Recuperar contraseña</h2>
+                        <p class="text-xs text-gray-400 dark:text-zinc-500 mb-6 leading-relaxed">Escribe tu correo de registro para enviarte un enlace seguro y autónomo de restablecimiento de clave.</p>
+                        
+                        <form onsubmit="handleRecovery(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 dark:text-zinc-400 mb-1.5 uppercase">Correo de tu cuenta</label>
+                                <input type="email" required placeholder="Escribe tu correo aquí..." class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 text-sm focus:outline-none focus:ring-2 focus:ring-peruRed-500/20 focus:border-peruRed-500 transition-all">
+                            </div>
+                            <button type="submit" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-3.5 px-4 rounded-xl transition-all mt-2">
+                                Enviar Enlace de Recuperación
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 6. PAGO DE MATRÍCULA (S/. 10) -->
+                <div id="screen-payment" class="screen hidden max-w-md mx-auto py-8">
+                    <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 border border-gray-100 dark:border-zinc-800 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-peruRed-500/5 rounded-full blur-2xl"></div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-zinc-100 mb-2">Activación de Cuenta</h2>
+                        <p class="text-sm text-gray-500 dark:text-zinc-400 mb-6">Únete de por vida a Perú Educa con un único y solidario pago de matrícula de <span class="font-bold text-peruRed-500">S/. 10.00</span>.</p>
+                        
+                        <div class="bg-amber-50 dark:bg-amber-500/10 border border-amber-200/50 dark:border-amber-500/20 rounded-2xl p-4 mb-6">
+                            <h3 class="text-xs font-bold text-amber-700 dark:text-amber-400 mb-1 uppercase flex items-center gap-1.5">
+                                <i class="fa-solid fa-gift"></i> Beneficios de por vida
+                            </h3>
+                            <ul class="text-xs space-y-1.5 text-amber-800/80 dark:text-amber-400/80">
+                                <li><i class="fa-solid fa-circle-check text-successGreen-500"></i> Todos los cursos de la currícula nacional.</li>
+                                <li><i class="fa-solid fa-circle-check text-successGreen-500"></i> Tutor IA inteligente sin límites 24/7.</li>
+                                <li><i class="fa-solid fa-circle-check text-successGreen-500"></i> Simulacros y certificados digitales de validez nacional.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Métodos de pago -->
+                        <div class="space-y-3 mb-6">
+                            <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider">Escoge tu método favorito</label>
+                            
+                            <div onclick="selectPaymentMethod('yape')" id="pay-yape" class="payment-card cursor-pointer border-2 border-gray-200 dark:border-zinc-800 hover:border-purple-500 rounded-2xl p-4 flex items-center justify-between transition-all bg-gray-50 dark:bg-zinc-900">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center font-bold text-purple-600 text-lg">Yape</div>
+                                    <div>
+                                        <p class="text-sm font-bold">Pagar con Yape</p>
+                                        <span class="text-xs text-gray-400">Escaneo de código QR rápido</span>
+                                    </div>
+                                </div>
+                                <div class="payment-check-icon hidden text-purple-600"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                            </div>
+
+                            <div onclick="selectPaymentMethod('plin')" id="pay-plin" class="payment-card cursor-pointer border-2 border-gray-200 dark:border-zinc-800 hover:border-teal-500 rounded-2xl p-4 flex items-center justify-between transition-all bg-gray-50 dark:bg-zinc-900">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-teal-100 dark:bg-teal-900/30 rounded-xl flex items-center justify-center font-bold text-teal-600 text-lg">Plin</div>
+                                    <div>
+                                        <p class="text-sm font-bold">Pagar con Plin</p>
+                                        <span class="text-xs text-gray-400">Usa tu billetera Plin</span>
+                                    </div>
+                                </div>
+                                <div class="payment-check-icon hidden text-teal-600"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                            </div>
+
+                            <div onclick="selectPaymentMethod('card')" id="pay-card" class="payment-card cursor-pointer border-2 border-gray-200 dark:border-zinc-800 hover:border-academicBlue-500 rounded-2xl p-4 flex items-center justify-between transition-all bg-gray-50 dark:bg-zinc-900">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-academicBlue-500 text-2xl"><i class="fa-solid fa-credit-card"></i></div>
+                                    <div>
+                                        <p class="text-sm font-bold">Tarjeta Crédito / Débito</p>
+                                        <span class="text-xs text-gray-400">Visa, MasterCard, Amex</span>
+                                    </div>
+                                </div>
+                                <div class="payment-check-icon hidden text-academicBlue-500"><i class="fa-solid fa-circle-check text-xl"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Sección de simulación del pago de Yape/Plin (se muestra al elegir) -->
+                        <div id="simulated-qr" class="hidden text-center bg-gray-100 dark:bg-zinc-800 p-6 rounded-2xl mb-6 flex flex-col items-center">
+                            <p class="text-xs text-gray-500 dark:text-zinc-400 mb-2">Simula el pago escaneando este código ficticio:</p>
+                            <div class="bg-white p-3 rounded-2xl inline-block shadow-md">
+                                <i class="fa-solid fa-qrcode text-8xl text-zinc-800"></i>
+                            </div>
+                            <span class="text-xs font-bold text-gray-500 mt-2">Monto: S/. 10.00</span>
+                        </div>
+
+                        <button onclick="handlePaymentSubmit()" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-4 px-4 rounded-xl transition-all shadow-lg shadow-peruRed-500/25">
+                            Confirmar y Simular Pago
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 7. CONFIRMACIÓN DEL PAGO -->
+                <div id="screen-payment-confirm" class="screen hidden max-w-md mx-auto py-12 text-center">
+                    <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 border border-gray-100 dark:border-zinc-800 shadow-xl relative">
+                        <div class="w-20 h-20 bg-green-100 dark:bg-green-500/20 text-successGreen-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 scale-110">
+                            <i class="fa-solid fa-circle-check animate-bounce"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold mb-2">¡Matrícula Exitosa!</h2>
+                        <p class="text-sm text-gray-400 dark:text-zinc-500 mb-6">Tu pago único de S/.10 ha sido procesado por la pasarela de Perú Educa. ¡Bienvenido oficialmente, Wilder!</p>
+                        
+                        <div class="border border-gray-100 dark:border-zinc-800 rounded-2xl p-4 bg-gray-50 dark:bg-zinc-900/50 text-left mb-8 text-xs space-y-2">
+                            <div class="flex justify-between"><span class="text-gray-400">Referencia:</span><span class="font-bold">PE-8293041</span></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Monto:</span><span class="font-bold">S/. 10.00</span></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Método:</span><span id="summary-pay-method" class="font-bold uppercase">Yape</span></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Acceso:</span><span class="font-bold text-green-500">Ilimitado de por Vida</span></div>
+                        </div>
+
+                        <button onclick="activateApp()" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-3.5 px-4 rounded-xl transition-all shadow-lg">
+                            Ingresar a la Plataforma
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8. DASHBOARD PRINCIPAL (INICIO) -->
+                <div id="screen-dashboard" class="screen hidden space-y-6">
+                    <!-- Banner de Bienvenida Estudiantil -->
+                    <div class="bg-gradient-to-r from-peruRed-500 to-peruRed-700 rounded-3xl p-6 md:p-8 text-white relative overflow-hidden shadow-xl">
+                        <div class="absolute top-0 right-0 w-44 h-44 bg-white/5 rounded-full blur-2xl"></div>
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+                            <div>
+                                <h2 class="text-2xl md:text-3xl font-bold mb-1">¡Hola de nuevo, <span id="dash-user-name">Wilder</span>! 👋</h2>
+                                <p class="text-white/80 text-sm max-w-md">Estás en 5to de Secundaria en <span id="dash-user-region" class="font-semibold">Huancavelica</span>. Sigue tu plan de aprendizaje para obtener una Beca completa.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 flex items-center gap-4 border border-white/10">
+                                <div>
+                                    <p class="text-xs text-white/70">Tu racha de estudio</p>
+                                    <p class="text-lg font-bold">¡Imparable!</p>
+                                </div>
+                                <div class="bg-white text-peruRed-500 w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl shadow-md">
+                                    🔥 12
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accesos Rápidos Inteligentes -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div onclick="navigate('tutor-ia')" class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-red-100 dark:bg-peruRed-500/10 text-peruRed-500 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm leading-snug">Tutor Inteligente IA</h3>
+                                <p class="text-xs text-gray-400 dark:text-zinc-500">Resuelve tus dudas 24/7</p>
+                            </div>
+                        </div>
+                        <div onclick="navigate('live-classes')" class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-500/10 text-academicBlue-500 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-circle-play"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm leading-snug">Clases en Vivo</h3>
+                                <p class="text-xs text-gray-400 dark:text-zinc-500">Aprende hoy de los expertos</p>
+                            </div>
+                        </div>
+                        <div onclick="navigate('becas')" class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-500/10 text-successGreen-500 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm leading-snug">Media Beca Perú</h3>
+                                <p class="text-xs text-gray-400 dark:text-zinc-500">Calcula tu elegibilidad</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progreso y Continuar Último Curso -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Último curso activo -->
+                        <div class="lg:col-span-2 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-xs font-bold text-peruRed-500 uppercase">Continuar Aprendiendo</span>
+                                    <span class="text-xs text-gray-400">Módulo 1 de 4</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-gray-900 dark:text-zinc-100">Razonamiento Matemático Pre-U</h3>
+                                <p class="text-xs text-gray-400 dark:text-zinc-500 mb-4">Última clase vista: Planteo de Ecuaciones Cuadráticas Complejas.</p>
+                                
+                                <div class="mb-4">
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>Progreso del curso</span>
+                                        <span>78%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                                        <div class="h-full bg-peruRed-500 rounded-full" style="width: 78%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="startCourse('math')" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-3 px-4 rounded-xl transition-all text-xs flex items-center justify-center gap-2 mt-4">
+                                <i class="fa-solid fa-play"></i> Continuar Leyes de Exponentes
+                            </button>
+                        </div>
+
+                        <!-- Panel de estadísticas rápidas -->
+                        <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                            <h3 class="font-bold text-sm mb-4 uppercase text-gray-400">Resumen Semanal</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-clock text-blue-500"></i>
+                                        <span class="text-xs font-medium">Tiempo de estudio</span>
+                                    </div>
+                                    <span class="text-xs font-bold">14.5 horas</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-check-double text-green-500"></i>
+                                        <span class="text-xs font-medium">Tareas entregadas</span>
+                                    </div>
+                                    <span class="text-xs font-bold">8 / 10</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-bullseye text-red-500"></i>
+                                        <span class="text-xs font-medium">Promedio ponderado</span>
+                                    </div>
+                                    <span class="text-xs font-bold text-successGreen-500">17.2 / 20</span>
+                                </div>
+                            </div>
+                            <button onclick="navigate('ranking')" class="w-full border border-gray-200 dark:border-zinc-700 hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-200 font-semibold py-2.5 px-4 rounded-xl transition-all text-xs mt-6">
+                                Ver Detalles de Progreso
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. CATÁLOGO DE CURSOS -->
+                <div id="screen-courses" class="screen hidden space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold">Catálogo de Cursos</h2>
+                            <p class="text-xs text-gray-400">Escoge la materia que deseas dominar hoy.</p>
+                        </div>
+                        
+                        <!-- Barra de búsqueda dinámica -->
+                        <div class="relative w-full md:w-80">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-gray-400 text-sm"></i>
+                            <input type="text" oninput="filterCourses(this.value)" placeholder="Buscar curso o tema educativo..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs focus:outline-none focus:border-peruRed-500 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Filtros por nivel -->
+                    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+                        <button onclick="filterByLevel('todos')" class="level-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-peruRed-500 text-white shadow-md" data-level="todos">Todos</button>
+                        <button onclick="filterByLevel('Primaria')" class="level-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 transition-all text-gray-500" data-level="Primaria">Primaria</button>
+                        <button onclick="filterByLevel('Secundaria')" class="level-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 transition-all text-gray-500" data-level="Secundaria">Secundaria</button>
+                        <button onclick="filterByLevel('Preuniversitario')" class="level-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 transition-all text-gray-500" data-level="Preuniversitario">Preuniversitario</button>
+                    </div>
+
+                    <!-- Rejilla de Cursos -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="courses-grid">
+                        <!-- El script inyectará dinámicamente los cursos aquí -->
+                    </div>
+                </div>
+
+                <!-- 10. DETALLE DEL CURSO -->
+                <div id="screen-course-detail" class="screen hidden space-y-6">
+                    <button onclick="navigate('courses')" class="flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-peruRed-500 transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i> Volver a Cursos
+                    </button>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Información y módulos -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                                <h1 class="text-2xl font-bold mb-2" id="detail-course-title">Matemáticas Pre-Universitarias</h1>
+                                <p class="text-sm text-gray-500 dark:text-zinc-400 mb-6" id="detail-course-desc">Aprende los temas más frecuentes en los exámenes de admisión de las principales universidades públicas.</p>
+                                
+                                <div class="flex items-center gap-6 border-t border-b border-gray-100 dark:border-zinc-800 py-4 mb-6 text-xs text-gray-500">
+                                    <div class="flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-peruRed-500"></i> <span id="detail-course-level">Preuniversitario</span></div>
+                                    <div class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-peruRed-500"></i> 45 Horas lectivas</div>
+                                    <div class="flex items-center gap-1.5"><i class="fa-solid fa-file-invoice text-peruRed-500"></i> Certificado Oficial</div>
+                                </div>
+
+                                <h3 class="font-bold text-sm uppercase text-gray-400 mb-4">Temario del Curso</h3>
+                                <div class="space-y-3" id="detail-course-modules">
+                                    <!-- Los módulos se inyectarán de forma dinámica -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profesor del curso y panel lateral -->
+                        <div class="space-y-6">
+                            <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm text-center">
+                                <h3 class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-4">Profesor Certificado</h3>
+                                <img id="detail-course-teacher-img" src="https://placehold.co/150x150/1565C0/FFFFFF?text=Prof+Julio" alt="Profesor" class="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-2 border-peruRed-500/20">
+                                <h4 class="font-bold text-base" id="detail-course-teacher-name">Prof. Julio Ríos</h4>
+                                <span class="text-xs text-peruRed-500 font-semibold" id="detail-course-teacher-specialty">Razonamiento Matemático</span>
+                                <p class="text-xs text-gray-400 mt-3 leading-relaxed">Especialista con más de 12 años preparando estudiantes para ingresar a San Marcos y la UNI.</p>
+                                <button onclick="openTeacherChat()" class="w-full border border-gray-200 dark:border-zinc-700 hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-700 dark:text-zinc-200 font-semibold py-2.5 px-4 rounded-xl transition-all text-xs mt-4 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-comments"></i> Hacer una Pregunta
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. REPRODUCTOR DE CLASES (VIDEO LECTURE) -->
+                <div id="screen-lesson-player" class="screen hidden space-y-6">
+                    <button onclick="navigate('course-detail')" class="flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-peruRed-500 transition-colors">
+                        <i class="fa-solid fa-chevron-left"></i> Volver a Lecciones
+                    </button>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Video e info -->
+                        <div class="lg:col-span-2 space-y-6">
+                            <!-- Reproductor de video simulado -->
+                            <div class="relative bg-zinc-900 rounded-3xl overflow-hidden aspect-video shadow-lg flex items-center justify-center group border border-zinc-800">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 flex flex-col justify-between p-6">
+                                    <span class="bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full self-start">CLASE GRABADA</span>
+                                    
+                                    <!-- Botón de Play Central -->
+                                    <button onclick="toggleLessonPlay(this)" class="w-16 h-16 bg-peruRed-500 hover:bg-peruRed-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto shadow-xl transition-all hover:scale-115">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </button>
+
+                                    <!-- Controles inferiores -->
+                                    <div class="w-full flex items-center justify-between text-white text-xs">
+                                        <div class="flex items-center gap-3">
+                                            <i class="fa-solid fa-volume-high cursor-pointer" onclick="toggleLessonVolume(this)"></i>
+                                            <span>05:12 / 18:00</span>
+                                        </div>
+                                        <div class="w-1/2 h-1 bg-white/25 rounded-full overflow-hidden mx-4">
+                                            <div class="h-full bg-peruRed-500 w-[30%]"></div>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <i class="fa-solid fa-closed-captioning cursor-pointer" onclick="showToast('Subtítulos activados.', 'fa-solid fa-closed-captioning text-academicBlue-500')"></i>
+                                            <i class="fa-solid fa-expand cursor-pointer" onclick="showToast('Modo de pantalla completa simulado.', 'fa-solid fa-expand text-academicBlue-500')"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-white text-center">
+                                    <i class="fa-solid fa-chalkboard-user text-5xl text-white/10 animate-pulse mb-2"></i>
+                                    <p class="text-xs text-white/40">Visualización de clase interactiva</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                                <h2 class="text-xl font-bold mb-2">Leyes de Exponentes - Teoría Básica</h2>
+                                <p class="text-sm text-gray-500 dark:text-zinc-400 mb-6">En esta sesión aprenderás las propiedades fundamentales de potenciación y radicación, clave para resolver problemas algebraicos de nivel preuniversitario.</p>
+                                
+                                <div class="flex flex-wrap gap-3">
+                                    <button onclick="downloadMaterialSim()" class="bg-gray-100 dark:bg-zinc-800 hover:bg-gray-200 text-gray-700 dark:text-zinc-200 font-semibold py-2 px-3.5 rounded-xl transition-all text-xs flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-pdf text-peruRed-500"></i> Descargar Diapositiva
+                                    </button>
+                                    <button onclick="openExamSim()" class="bg-peruRed-500 hover:bg-peruRed-600 text-white font-semibold py-2 px-3.5 rounded-xl transition-all text-xs flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-signature"></i> Rendir Examen de Práctica
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recursos Relacionados y Tutor IA rápido -->
+                        <div class="space-y-6">
+                            <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                                <h3 class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-4">¿Te trabaste en la clase?</h3>
+                                <div class="bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-950/20 dark:to-indigo-900/10 p-4 rounded-2xl border border-indigo-150 mb-4 text-center">
+                                    <i class="fa-solid fa-robot text-3xl text-indigo-600 mb-2"></i>
+                                    <p class="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed mb-3">Pregúntale al **Tutor IA** para que te explique con ejemplos sencillos peruanos.</p>
+                                    <button onclick="navigate('tutor-ia')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-xl transition-all text-xs">
+                                        Consultar al Tutor IA
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. CLASES EN VIVO -->
+                <div id="screen-live-classes" class="screen hidden space-y-6">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center gap-2 text-xs font-bold text-red-500 mb-2">
+                            <span class="w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span>
+                            <span>TRANSMISIÓN EN VIVO AHORA</span>
+                        </div>
+                        <h1 class="text-2xl font-bold mb-2">Química Orgánica: Hidrocarburos Aromáticos</h1>
+                        <p class="text-xs text-gray-400">Docente a cargo: Profesora Elena Ramos</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Transmisión de video simulada -->
+                        <div class="lg:col-span-2 relative bg-zinc-950 rounded-3xl overflow-hidden aspect-video shadow-md border border-zinc-800">
+                            <!-- Visual del video interactivo del profesor -->
+                            <div class="absolute inset-0 flex flex-col justify-between p-6">
+                                <div class="flex justify-between items-center">
+                                    <span class="bg-peruRed-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1"><i class="fa-solid fa-circle animate-pulse"></i> VIVO</span>
+                                    <span class="bg-black/50 text-white text-[10px] font-semibold px-2 rounded-full flex items-center gap-1"><i class="fa-solid fa-eye"></i> 142 Estudiantes</span>
+                                </div>
+                                <div class="text-center self-center">
+                                    <i class="fa-solid fa-chalkboard-user text-6xl text-white/50 animate-bounce mb-3"></i>
+                                    <h4 class="text-white font-bold text-lg">Pizarra Virtual Interactiva</h4>
+                                    <p class="text-white/60 text-xs mt-1">Elena Ramos está dibujando la molécula de benceno...</p>
+                                </div>
+                                <div class="flex justify-between items-center text-white text-xs">
+                                    <span>Prof. Elena Ramos</span>
+                                    <div class="flex gap-2">
+                                        <button onclick="toggleLiveMic(this)" class="bg-black/30 p-2 rounded-xl transition-colors"><i class="fa-solid fa-microphone"></i></button>
+                                        <button onclick="toggleLiveVideo(this)" class="bg-black/30 p-2 rounded-xl transition-colors"><i class="fa-solid fa-video"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat interactivo de la clase en vivo -->
+                        <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between h-[350px] lg:h-auto">
+                            <div>
+                                <h3 class="font-bold text-xs uppercase tracking-wider text-gray-400 border-b border-gray-150 pb-3 mb-3 flex items-center justify-between">
+                                    <span>Chat de la Clase</span>
+                                    <span class="text-[10px] bg-green-100 text-green-600 px-1.5 py-0.5 rounded-full dark:bg-green-500/10 dark:text-green-500">Activo</span>
+                                </h3>
+                                <div class="space-y-3 overflow-y-auto max-h-[220px] lg:max-h-[350px]" id="live-chat-messages">
+                                    <div class="text-xs">
+                                        <span class="font-bold text-academicBlue-500">Estudiante_Wilder:</span> <span class="text-gray-600 dark:text-zinc-300">¿Se puede aplicar aspa simple en este ejercicio?</span>
+                                    </div>
+                                    <div class="text-xs">
+                                        <span class="font-bold text-peruRed-500">Elena_Ramos_Docente:</span> <span class="text-gray-600 dark:text-zinc-300">¡Exacto Wilder! Pruébalo y escríbeme la respuesta.</span>
+                                    </div>
+                                    <div class="text-xs">
+                                        <span class="font-bold text-zinc-500">María_Quispe:</span> <span class="text-gray-600 dark:text-zinc-300">Profesora, ¿el benceno es apolar?</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-3 border-t border-gray-100 dark:border-zinc-800 mt-3 flex gap-2">
+                                <input type="text" id="live-chat-input" placeholder="Escribe tu consulta en vivo..." class="flex-1 bg-gray-50 dark:bg-zinc-800/50 border border-gray-200 dark:border-zinc-700 text-xs px-3 py-2.5 rounded-xl focus:outline-none focus:border-peruRed-500">
+                                <button onclick="sendLiveChatMessage()" class="bg-peruRed-500 hover:bg-peruRed-600 text-white p-2.5 rounded-xl transition-all"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. TUTOR IA (CONVERSATIONAL SMART ASSISTANT) -->
+                <div id="screen-tutor-ia" class="screen hidden space-y-4 max-w-4xl mx-auto flex flex-col h-[75vh]">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 p-4 rounded-3xl flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-peruRed-500 to-peruRed-700 text-white flex items-center justify-center text-xl relative">
+                                <i class="fa-solid fa-robot animate-pulse"></i>
+                                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 border-2 border-white rounded-full"></span>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-sm">Tutor IA Perú Educa</h2>
+                                <span class="text-[10px] text-gray-400">Modelo cognitivo constructivista</span>
+                            </div>
+                        </div>
+
+                        <!-- Configuración opcional de Gemini API -->
+                        <button onclick="toggleGeminiConfigModal()" class="text-xs text-academicBlue-500 hover:underline flex items-center gap-1.5">
+                            <i class="fa-solid fa-key"></i> Configurar API Real
+                        </button>
+                    </div>
+
+                    <!-- Mensajes de Chat -->
+                    <div class="flex-1 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl p-4 overflow-y-auto space-y-4" id="tutor-chat-box">
+                        <!-- Mensaje Inicial del Tutor IA -->
+                        <div class="flex gap-3 max-w-[85%]">
+                            <div class="w-8 h-8 rounded-full bg-peruRed-500 text-white flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-robot"></i></div>
+                            <div class="bg-gray-100 dark:bg-zinc-800 rounded-2xl p-3.5 text-xs text-gray-800 dark:text-zinc-200 leading-relaxed shadow-sm">
+                                ¡Hola Wilder! Soy tu Tutor Inteligente de **Perú Educa**. Estoy aquí para explicarte cualquier tema o ayudarte con tus tareas escolares de forma didáctica.
+                                <br><br>
+                                ¿En qué trabajamos hoy? Escríbeme tu duda o indícame qué ejercicio quieres que resolvamos juntos paso a paso.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inputs y controles -->
+                    <div class="shrink-0 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 p-3 rounded-3xl flex flex-col gap-2">
+                        <!-- Quick actions -->
+                        <div class="flex gap-2 overflow-x-auto pb-1 text-[10px] font-bold scrollbar-none">
+                            <button onclick="sendQuickTutorPrompt('explicar-historia')" class="bg-red-50 hover:bg-red-100 text-peruRed-500 dark:bg-peruRed-500/10 dark:text-peruRed-500 px-3 py-1.5 rounded-full shrink-0 transition-colors">🇵🇪 Explicar Revolución de Túpac Amaru</button>
+                            <button onclick="sendQuickTutorPrompt('resolver-ecuacion')" class="bg-blue-50 hover:bg-blue-100 text-academicBlue-500 dark:bg-academicBlue-500/10 dark:text-academicBlue-500 px-3 py-1.5 rounded-full shrink-0 transition-colors">📐 Factorizar x^2 - 5x + 6</button>
+                            <button onclick="sendQuickTutorPrompt('habitos-estudio')" class="bg-green-50 hover:bg-green-100 text-successGreen-500 dark:bg-green-500/10 dark:text-green-500 px-3 py-1.5 rounded-full shrink-0 transition-colors">🧠 Recomendar hábitos de estudio</button>
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <button onclick="triggerTutorVoiceSim()" class="text-gray-400 hover:text-peruRed-500 p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-zinc-800 transition-colors"><i class="fa-solid fa-microphone text-lg"></i></button>
+                            <input type="text" id="tutor-chat-input" onkeydown="handleTutorInputKey(event)" placeholder="Escribe tu duda o sube un problema académico..." class="flex-1 text-xs border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800/50 rounded-xl px-4 py-3 focus:outline-none focus:border-peruRed-500">
+                            <button onclick="sendTutorMessage()" class="bg-peruRed-500 hover:bg-peruRed-600 text-white p-3 rounded-xl transition-all shadow-md"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. PROGRAMA DE MEDIA BECA (CON CALCULADORA MATEMÁTICA REAL) -->
+                <div id="screen-becas" class="screen hidden space-y-6 max-w-4xl mx-auto">
+                    <div class="bg-gradient-to-r from-successGreen-500 to-green-700 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl"></div>
+                        <h2 class="text-2xl font-bold mb-2">Programa de Media Beca "Perú Educa"</h2>
+                        <p class="text-xs text-white/80">Reconocemos tu perseverancia y esfuerzo académico. Cumple con los criterios del Minedu y desbloquea 50% de descuento automático en especializaciones premium.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Calculadora Heurística de Elegibilidad -->
+                        <div class="lg:col-span-2 bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-6">
+                            <h3 class="font-bold text-sm uppercase text-gray-400 mb-4 flex items-center gap-1.5"><i class="fa-solid fa-calculator"></i> Calculadora de Criterios (Heurística)</h3>
+                            
+                            <!-- Inputs de Sliders -->
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>Promedio Académico (P):</span>
+                                        <span id="val-promedio" class="font-bold text-successGreen-500">18 / 20</span>
+                                    </div>
+                                    <input type="range" id="input-promedio" min="0" max="20" step="1" value="18" oninput="calculateBecaEligibility()" class="w-full accent-successGreen-500">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>Cursos completados (Cc/Ct):</span>
+                                        <span id="val-cursos" class="font-bold text-successGreen-500">8 de 10</span>
+                                    </div>
+                                    <input type="range" id="input-cursos" min="0" max="10" step="1" value="8" oninput="calculateBecaEligibility()" class="w-full accent-successGreen-500">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>Días activos este mes (Asistencia A):</span>
+                                        <span id="val-asistencia" class="font-bold text-successGreen-500">24 de 30 días</span>
+                                    </div>
+                                    <input type="range" id="input-asistencia" min="0" max="30" step="1" value="24" oninput="calculateBecaEligibility()" class="w-full accent-successGreen-500">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span>Eficiencia en Simulacros:</span>
+                                        <span id="val-simulacros" class="font-bold text-successGreen-500">85% aciertos</span>
+                                    </div>
+                                    <input type="range" id="input-simulacros" min="0" max="100" step="5" value="85" oninput="calculateBecaEligibility()" class="w-full accent-successGreen-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estado y postulación -->
+                        <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm flex flex-col justify-between text-center">
+                            <div>
+                                <h3 class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-4">Tu Puntaje Beca</h3>
+                                <div class="relative w-36 h-36 mx-auto mb-4 flex items-center justify-center">
+                                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="40" class="stroke-gray-100 dark:stroke-zinc-800" stroke-width="8" fill="transparent"/>
+                                        <circle id="beca-progress-circle" cx="50" cy="50" r="40" class="stroke-successGreen-500" stroke-width="8" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="0"/>
+                                    </svg>
+                                    <span class="absolute font-bold text-3xl" id="beca-final-score">88.50</span>
+                                </div>
+                                <div id="beca-status-box" class="bg-green-100 text-green-700 dark:bg-green-500/10 dark:text-green-500 px-4 py-2 rounded-xl text-xs font-bold inline-block mb-4">
+                                    ¡ELEGIBLE PARA POSTULAR!
+                                </div>
+                                <p class="text-xs text-gray-400 leading-relaxed">Tu puntaje supera el umbral matemático exigido de **85.00** puntos.</p>
+                            </div>
+                            <button id="btn-postular-beca" onclick="submitBecaApplication()" class="w-full bg-successGreen-500 hover:bg-successGreen-600 text-white font-semibold py-3.5 px-4 rounded-xl transition-all shadow-md mt-6">
+                                Postular a la Media Beca
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15. RANKING ACADÉMICO -->
+                <div id="screen-ranking" class="screen hidden space-y-6 max-w-2xl mx-auto">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                        <div class="text-center mb-6">
+                            <i class="fa-solid fa-trophy text-4xl text-amber-500 mb-2 animate-bounce"></i>
+                            <h2 class="text-xl font-bold">Cuadro de Honor Escolar</h2>
+                            <p class="text-xs text-gray-400">Compite sanamente respondiendo evaluaciones y manteniendo tu racha diaria.</p>
+                        </div>
+
+                        <!-- Selector de región / Nacional -->
+                        <div class="flex gap-2 p-1 bg-gray-100 dark:bg-zinc-800 rounded-xl mb-6 text-xs font-bold">
+                            <button onclick="toggleRankingView('region')" id="rank-tab-region" class="flex-1 py-2 rounded-lg bg-white dark:bg-zinc-700 shadow-sm text-center">Regional (Huancavelica)</button>
+                            <button onclick="toggleRankingView('nacional')" id="rank-tab-nacional" class="flex-1 py-2 rounded-lg text-center text-gray-500">Nacional 🇵🇪</button>
+                        </div>
+
+                        <!-- Lista de líderes -->
+                        <div class="space-y-3" id="ranking-list">
+                            <!-- Inyectado dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. MIS CERTIFICADOS -->
+                <div id="screen-certificados" class="screen hidden space-y-6 max-w-4xl mx-auto">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                        <h2 class="text-xl font-bold mb-1">Certificaciones Oficiales</h2>
+                        <p class="text-xs text-gray-400 mb-6">Visualiza y descarga tus logros validados con código QR nacional.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="certificates-grid">
+                            <!-- Inyectado de manera dinámica -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 17. CALENDARIO ACADÉMICO -->
+                <div id="screen-calendar" class="screen hidden space-y-6 max-w-md mx-auto">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                        <h2 class="text-xl font-bold mb-4">Julio 2026</h2>
+                        <!-- Calendario grid -->
+                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-bold mb-4">
+                            <span class="text-gray-400">Lu</span><span class="text-gray-400">Ma</span><span class="text-gray-400">Mi</span><span class="text-gray-400">Ju</span><span class="text-gray-400">Vi</span><span class="text-gray-400">Sá</span><span class="text-gray-400">Do</span>
+                            
+                            <span class="p-2 text-gray-300">29</span><span class="p-2 text-gray-300">30</span><span class="p-2">01</span><span class="p-2">02</span><span class="p-2">03</span><span class="p-2">04</span><span class="p-2">05</span>
+                            <span class="p-2">06</span><span class="p-2">07</span><span class="p-2">08</span><span class="p-2 bg-peruRed-500 text-white rounded-lg relative">09<span class="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-white rounded-full"></span></span><span class="p-2">10</span><span class="p-2">11</span><span class="p-2">12</span>
+                        </div>
+
+                        <h3 class="font-bold text-xs uppercase text-gray-400 mb-3">Eventos de Hoy</h3>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-red-50 dark:bg-peruRed-500/10 border-l-4 border-peruRed-500 rounded-r-xl">
+                                <h4 class="text-xs font-bold text-peruRed-600 dark:text-peruRed-400">16:00 - Clase en Vivo de Geometría</h4>
+                                <span class="text-[10px] text-gray-400">Prof. Elena Ramos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 18. CONFIGURACIÓN (SETTINGS) -->
+                <div id="screen-config" class="screen hidden space-y-6 max-w-md mx-auto">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm space-y-6">
+                        <h2 class="text-xl font-bold mb-4">Ajustes del Sistema</h2>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-zinc-800">
+                                <div>
+                                    <p class="text-xs font-bold">Modo Oscuro</p>
+                                    <span class="text-[10px] text-gray-400">Ahorra batería en móviles</span>
+                                </div>
+                                <button onclick="toggleDarkMode()" class="text-peruRed-500 text-xl"><i class="fa-solid fa-circle-half-stroke"></i></button>
+                            </div>
+                            <div class="flex items-center justify-between py-2 border-b border-gray-100 dark:border-zinc-800">
+                                <div>
+                                    <p class="text-xs font-bold">Notificaciones Push</p>
+                                    <span class="text-[10px] text-gray-400">Alertas de clases en vivo</span>
+                                </div>
+                                <span class="text-xs font-bold text-successGreen-500">ON</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 19. NOTIFICACIONES -->
+                <div id="screen-notifications" class="screen hidden space-y-4 max-w-md mx-auto">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                        <h2 class="text-xl font-bold mb-4">Notificaciones</h2>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-gray-50 dark:bg-zinc-800 rounded-xl flex items-start gap-3">
+                                <i class="fa-solid fa-bell text-peruRed-500 mt-1"></i>
+                                <div>
+                                    <p class="text-xs font-bold">¡Nueva clase de Geometría programada!</p>
+                                    <span class="text-[10px] text-gray-400">Hace 10 min</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 20. SOPORTE TÉCNICO -->
+                <div id="screen-support" class="screen hidden space-y-4 max-w-md mx-auto">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm">
+                        <h2 class="text-xl font-bold mb-2">Soporte Técnico</h2>
+                        <p class="text-xs text-gray-400 mb-4">Envía reportes directos al equipo de ingeniería de Perú Educa.</p>
+                        
+                        <form onsubmit="handleSupportSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 mb-1.5 uppercase">Asunto / Tipo de Incidente</label>
+                                <select required class="w-full px-3 py-2 text-xs border border-gray-200 dark:border-zinc-800 rounded-xl">
+                                    <option>Fallo con pasarela S/.10</option>
+                                    <option>Tutor IA no responde</option>
+                                    <option>Otro inconveniente</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-400 mb-1.5 uppercase">Descripción</label>
+                                <textarea required placeholder="Describe detalladamente lo ocurrido..." class="w-full h-24 px-3 py-2 text-xs border border-gray-200 dark:border-zinc-800 rounded-xl"></textarea>
+                            </div>
+                            <button class="w-full bg-peruRed-500 text-white font-bold py-2.5 rounded-xl transition-all">Enviar Reporte</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 21. PERFIL DE USUARIO -->
+                <div id="screen-perfil" class="screen hidden space-y-6 max-w-md mx-auto">
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-6 shadow-sm text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <img id="profile-avatar" src="https://placehold.co/150x150/1565C0/FFFFFF?text=WQ" alt="Avatar" class="w-full h-full rounded-full object-cover ring-4 ring-peruRed-500/20">
+                            <button onclick="changeAvatarSim()" class="absolute bottom-0 right-0 bg-peruRed-500 text-white p-2 rounded-full text-xs shadow-md"><i class="fa-solid fa-camera"></i></button>
+                        </div>
+                        <h2 class="text-xl font-bold" id="profile-user-name">Wilder Quispe</h2>
+                        <span class="text-xs text-gray-400" id="profile-user-level">5to de Secundaria</span>
+                        
+                        <div class="grid grid-cols-3 gap-4 border-t border-b border-gray-100 dark:border-zinc-800 py-4 my-6 text-center">
+                            <div>
+                                <span class="block text-lg font-bold text-peruRed-500" id="profile-streak">12</span>
+                                <span class="text-[10px] text-gray-400">Racha Días</span>
+                            </div>
+                            <div>
+                                <span class="block text-lg font-bold text-academicBlue-500" id="profile-points">980</span>
+                                <span class="text-[10px] text-gray-400">Puntos (XP)</span>
+                            </div>
+                            <div>
+                                <span class="block text-lg font-bold text-successGreen-500">17.2</span>
+                                <span class="text-[10px] text-gray-400">Promedio</span>
+                            </div>
+                        </div>
+
+                        <div class="text-left space-y-3 text-xs">
+                            <div class="flex justify-between"><span class="text-gray-400">Ubicación:</span><span id="profile-region" class="font-bold">Huancavelica</span></div>
+                            <div class="flex justify-between"><span class="text-gray-400">Suscripción:</span><span class="font-bold text-successGreen-500">Matrícula Vitalicia S/.10</span></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM TAB BAR (Mobile) -->
+            <nav id="mobile-tabbar" class="md:hidden bg-white dark:bg-zinc-900 border-t border-gray-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-around z-30 shrink-0">
+                <button onclick="navigate('dashboard')" class="tab-btn flex flex-col items-center gap-1 text-gray-400 hover:text-peruRed-500" data-target="dashboard">
+                    <i class="fa-solid fa-house text-lg"></i>
+                    <span class="text-[9px] font-bold">Inicio</span>
+                </button>
+                <button onclick="navigate('courses')" class="tab-btn flex flex-col items-center gap-1 text-gray-400 hover:text-peruRed-500" data-target="courses">
+                    <i class="fa-solid fa-book-open text-lg"></i>
+                    <span class="text-[9px] font-bold">Cursos</span>
+                </button>
+                <button onclick="navigate('tutor-ia')" class="tab-btn flex flex-col items-center gap-1 text-gray-400 hover:text-peruRed-500" data-target="tutor-ia">
+                    <i class="fa-solid fa-robot text-lg"></i>
+                    <span class="text-[9px] font-bold">Tutor IA</span>
+                </button>
+                <button onclick="navigate('becas')" class="tab-btn flex flex-col items-center gap-1 text-gray-400 hover:text-peruRed-500" data-target="becas">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                    <span class="text-[9px] font-bold">Beca</span>
+                </button>
+                <button onclick="navigate('perfil')" class="tab-btn flex flex-col items-center gap-1 text-gray-400 hover:text-peruRed-500" data-target="perfil">
+                    <i class="fa-solid fa-user text-lg"></i>
+                    <span class="text-[9px] font-bold">Perfil</span>
+                </button>
+            </nav>
+        </main>
+    </div>
+
+    <!-- MODAL DE CONFIGURACIÓN DE GEMINI API -->
+    <div id="gemini-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-in zoom-in-95 duration-200">
+            <button onclick="toggleGeminiConfigModal()" class="absolute top-4 right-4 text-gray-400 hover:text-peruRed-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="text-lg font-bold mb-2">Conectar API de Gemini</h3>
+            <p class="text-xs text-gray-400 leading-relaxed mb-4">Al ingresar tu API Key, el **Tutor IA** responderá de forma real utilizando el modelo `gemini-3-flash-preview` con el prompt socrático de Perú Educa.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 mb-1.5 uppercase">Gemini API Key</label>
+                    <input type="password" id="gemini-api-key" placeholder="AIzaSy..." class="w-full px-3 py-2 text-xs border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-800/50 rounded-xl focus:outline-none focus:border-peruRed-500">
+                </div>
+                <button onclick="saveGeminiApiKey()" class="w-full bg-peruRed-500 text-white font-bold py-2.5 rounded-xl">Guardar Credenciales</button>
+                <p class="text-[10px] text-center text-gray-400">Tus datos no se guardan en ningún servidor externo, solo en la sesión local.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CERRAR SESIÓN -->
+    <div id="logout-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <i class="fa-solid fa-right-from-bracket text-4xl text-peruRed-500 mb-4 animate-bounce"></i>
+            <h3 class="text-lg font-bold mb-2">¿Seguro que deseas salir?</h3>
+            <p class="text-xs text-gray-400 leading-relaxed mb-6">No perderás tus rachas ni tus puntos acumulados de aprendizaje nacional.</p>
+            
+            <div class="flex gap-3">
+                <button onclick="handleLogout()" class="flex-1 bg-peruRed-500 hover:bg-peruRed-600 text-white font-bold py-2.5 rounded-xl text-xs">Sí, salir</button>
+                <button onclick="closeLogoutModal()" class="flex-1 bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-zinc-200 font-bold py-2.5 rounded-xl text-xs">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EXAMEN DE PRÁCTICA -->
+    <div id="exam-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-in zoom-in-95 duration-200">
+            <button onclick="closeExamModal()" class="absolute top-4 right-4 text-gray-400 hover:text-peruRed-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="flex items-center gap-2 mb-4">
+                <div class="bg-peruRed-500 text-white w-9 h-9 rounded-xl flex items-center justify-center"><i class="fa-solid fa-file-signature"></i></div>
+                <h3 class="text-lg font-bold">Examen de Práctica</h3>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-zinc-400 mb-4">Leyes de Exponentes · Pregunta 1 de 1</p>
+            <div class="bg-gray-50 dark:bg-zinc-800/50 rounded-2xl p-4 mb-4">
+                <p class="text-sm font-semibold mb-3">Resuelve: x² − 5x + 6 = 0. ¿Cuáles son las raíces?</p>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-2 text-xs cursor-pointer p-2 rounded-lg hover:bg-white dark:hover:bg-zinc-800">
+                        <input type="radio" name="exam-q" value="a" class="accent-peruRed-500"> x = 1 y x = 6
+                    </label>
+                    <label class="flex items-center gap-2 text-xs cursor-pointer p-2 rounded-lg hover:bg-white dark:hover:bg-zinc-800">
+                        <input type="radio" name="exam-q" value="b" class="accent-peruRed-500"> x = 2 y x = 3
+                    </label>
+                    <label class="flex items-center gap-2 text-xs cursor-pointer p-2 rounded-lg hover:bg-white dark:hover:bg-zinc-800">
+                        <input type="radio" name="exam-q" value="c" class="accent-peruRed-500"> x = −2 y x = −3
+                    </label>
+                </div>
+            </div>
+            <div id="exam-result" class="hidden mb-4 p-3 rounded-xl bg-gray-50 dark:bg-zinc-800/50 text-sm"></div>
+            <button onclick="submitExamSim()" class="w-full bg-peruRed-500 hover:bg-peruRed-600 text-white font-bold py-2.5 rounded-xl">Calificar Respuesta</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE CHAT DIRECTO CON EL PROFESOR -->
+    <div id="teacher-chat-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-3xl max-w-md w-full shadow-2xl relative animate-in zoom-in-95 duration-200 flex flex-col h-[70vh] max-h-[560px]">
+            <div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-zinc-800">
+                <div class="flex items-center gap-2">
+                    <img src="https://placehold.co/100x100/1565C0/ffffff?text=Prof" class="w-9 h-9 rounded-full object-cover" alt="Profesor">
+                    <div>
+                        <p class="text-sm font-bold" id="teacher-chat-name">Prof. Julio Ríos</p>
+                        <span class="text-[10px] text-green-500 font-semibold"><i class="fa-solid fa-circle text-[6px] mr-1"></i>En línea</span>
+                    </div>
+                </div>
+                <button onclick="closeTeacherChatModal()" class="text-gray-400 hover:text-peruRed-500"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="teacher-chat-box" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <div class="p-3 border-t border-gray-100 dark:border-zinc-800 flex items-center gap-2">
+                <input type="text" id="teacher-chat-input" onkeydown="if(event.key==='Enter') sendTeacherMessage()" placeholder="Escribe tu pregunta..." class="flex-1 px-3 py-2 text-xs border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-800/50 rounded-xl focus:outline-none focus:border-peruRed-500">
+                <button onclick="sendTeacherMessage()" class="bg-peruRed-500 text-white w-9 h-9 rounded-xl flex items-center justify-center shrink-0"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+            </div>
+        </div>
+    </div>
+    <div id="custom-toast" class="fixed top-4 right-4 bg-zinc-900 text-white border border-zinc-800 text-xs font-semibold py-3 px-5 rounded-xl shadow-2xl transform translate-y-[-100px] opacity-0 transition-all duration-300 flex items-center gap-2 z-50">
+        <i class="fa-solid fa-circle-info text-peruRed-500" id="toast-icon"></i>
+        <span id="toast-text">Mensaje</span>
+    </div>
+
+    <!-- JAVASCRIPT CORE -->
+    <script>
+        // ESTADO GLOBAL REACTIVO DE LA APP
+        const appState = {
+            currentScreen: 'splash',
+            isPremiumActive: false, // S/. 10 Pago realizado
+            geminiApiKey: '',
+            theme: 'light',
+            streak: 12,
+            points: 980,
+            userName: 'Wilder Quispe',
+            userRegion: 'Huancavelica',
+            userLevel: 'Secundaria',
+            paymentMethod: 'yape',
+            activeCourseId: null,
+            liveChatMessages: [],
+            tutorChatHistory: [
+                {
+                    role: 'model',
+                    parts: [{ text: "¡Hola Wilder! Soy tu Tutor Inteligente de **Perú Educa**. Estoy aquí para explicarte cualquier tema o ayudarte con tus tareas escolares de forma didáctica.\n\n¿En qué trabajamos hoy? Escríbeme tu duda o indícame qué ejercicio quieres que resolvamos juntos paso a paso." }]
+                }
+            ],
+            // Datos de prueba para simular cursos
+            courses: [
+                { id: 'math', title: 'Razonamiento Matemático Pre-U', level: 'Preuniversitario', desc: 'Domina técnicas rápidas para ingresar a las mejores universidades del Perú.', teacher: 'Prof. Julio Ríos', img: '📐', completed: 78, modules: ['Leyes de Exponentes', 'Planteo de Ecuaciones', 'Álgebra de Funciones'] },
+                { id: 'biology', title: 'Biología y Anatomía', level: 'Secundaria', desc: 'Aprende los secretos de las células, el cuerpo humano y la vida molecular de forma didáctica.', teacher: 'Dra. Elena Ramos', img: '🧬', completed: 30, modules: ['Fotosíntesis y Respiración', 'Genética de Mendel', 'Sistema Digestivo Humano'] },
+                { id: 'history', title: 'Historia del Perú', level: 'Secundaria', desc: 'Recorre nuestro pasado nacional, desde las culturas preincas hasta la república.', teacher: 'Prof. Carlos Fuentes', img: '🇵🇪', completed: 10, modules: ['Imperio de los Incas', 'La Conquista y Virreinato', 'Proceso de Independencia'] },
+                { id: 'programming', title: 'Introducción al Desarrollo de Software', level: 'Preuniversitario', desc: 'Inicia tu camino tecnológico aprendiendo lógica de programación moderna.', teacher: 'Ing. Wilder Quispe', img: '💻', completed: 5, modules: ['Variables y Operadores', 'Estructuras de Control', 'Funciones y Objetos'] }
+            ],
+            ranking: [
+                { rank: 1, name: 'Juan Pérez', region: 'Lima', points: 1200 },
+                { rank: 2, name: 'María Quispe', region: 'Cusco', points: 1150 },
+                { rank: 3, name: 'Wilder Quispe (Tú)', region: 'Huancavelica', points: 980 },
+                { rank: 4, name: 'Ana Mendoza', region: 'Arequipa', points: 950 }
+            ]
+        };
+
+        window.addEventListener('load', () => {
+            // Animación de Splash inicial de 2.5s antes de cargar la pantalla de bienvenida
+            setTimeout(() => {
+                navigate('welcome');
+            }, 2500);
+
+            // Cargar API Key si ya existe en localStorage
+            if (localStorage.getItem('gemini_api_key')) {
+                appState.geminiApiKey = localStorage.getItem('gemini_api_key');
+                document.getElementById('gemini-api-key').value = appState.geminiApiKey;
+            }
+
+            calculateBecaEligibility();
+            renderRanking();
+            renderCourses();
+        });
+
+        // TOAST NOTIFIER (Reemplaza alert)
+        function showToast(message, iconClass = 'fa-solid fa-circle-info text-peruRed-500') {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-text').innerText = message;
+            document.getElementById('toast-icon').className = iconClass;
+            
+            // Animación hacia abajo
+            toast.style.transform = "translateY(0px)";
+            toast.style.opacity = "1";
+
+            setTimeout(() => {
+                toast.style.transform = "translateY(-100px)";
+                toast.style.opacity = "0";
+            }, 3000);
+        }
+
+        // NAVEGACIÓN ENTRE PANTALLAS
+        function navigate(screenId) {
+            // Validación de activación (matrícula)
+            if (['dashboard', 'courses', 'tutor-ia', 'live-classes', 'becas', 'ranking', 'certificados', 'perfil', 'config'].includes(screenId) && !appState.isPremiumActive) {
+                showToast("Debes activar tu matrícula para acceder.", "fa-solid fa-lock text-yellow-500");
+                navigate('payment');
+                return;
+            }
+
+            appState.currentScreen = screenId;
+
+            // Ocultar todas las pantallas
+            document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
+            
+            // Mostrar pantalla destino
+            const activeScreen = document.getElementById(`screen-${screenId}`);
+            if (activeScreen) activeScreen.classList.remove('hidden');
+
+            // Actualizar Nav links activos
+            document.querySelectorAll('.nav-btn, .tab-btn').forEach(btn => {
+                const target = btn.getAttribute('data-target');
+                if (target === screenId) {
+                    btn.classList.add('text-peruRed-500', 'bg-gray-100', 'dark:bg-zinc-800');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    btn.classList.remove('text-peruRed-500', 'bg-gray-100', 'dark:bg-zinc-800');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+
+            // Ajustar el header y breadcrumb
+            const header = document.getElementById('app-header');
+            const mobileTabbar = document.getElementById('mobile-tabbar');
+            
+            if (['splash', 'welcome', 'login', 'register', 'recovery', 'payment', 'payment-confirm'].includes(screenId)) {
+                header.classList.add('hidden');
+                mobileTabbar.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+                mobileTabbar.classList.remove('hidden');
+                document.getElementById('breadcrumb-current').innerText = screenId.toUpperCase();
+            }
+        }
+
+        // REGISTRO
+        function handleRegister(event) {
+            event.preventDefault();
+            appState.userName = document.getElementById('reg-name').value;
+            appState.userRegion = document.getElementById('reg-region').value;
+            appState.userLevel = document.getElementById('reg-level').value;
+
+            // Sincronizar inputs
+            document.getElementById('dash-user-name').innerText = appState.userName;
+            document.getElementById('dash-user-region').innerText = appState.userRegion;
+            document.getElementById('profile-user-name').innerText = appState.userName;
+            document.getElementById('profile-user-level').innerText = appState.userLevel;
+            document.getElementById('profile-region').innerText = appState.userRegion;
+
+            // Cambiar textos iniciales
+            document.getElementById('user-name-side').innerText = appState.userName;
+
+            showToast("Cuenta creada con éxito. Realiza tu matrícula.", "fa-solid fa-circle-check text-green-500");
+            navigate('payment');
+        }
+
+        // LOGIN
+        function handleLogin(event) {
+            event.preventDefault();
+            // Simulación simple - ya matriculado si es Wilder
+            appState.isPremiumActive = true; 
+            showToast(`¡Hola de nuevo, ${appState.userName}!`, "fa-solid fa-circle-check text-green-500");
+            navigate('dashboard');
+        }
+
+        // RECUPERAR CLAVE
+        function handleRecovery(event) {
+            event.preventDefault();
+            showToast("Enlace de recuperación enviado al correo.", "fa-solid fa-envelope text-blue-500");
+            navigate('login');
+        }
+
+        // MÉTODOS DE PAGO
+        function selectPaymentMethod(method) {
+            appState.paymentMethod = method;
+            document.querySelectorAll('.payment-card').forEach(card => {
+                card.classList.remove('border-purple-500', 'border-teal-500', 'border-academicBlue-500');
+                card.querySelector('.payment-check-icon').classList.add('hidden');
+            });
+
+            const activeCard = document.getElementById(`pay-${method}`);
+            const check = activeCard.querySelector('.payment-check-icon');
+            check.classList.remove('hidden');
+
+            const qrSection = document.getElementById('simulated-qr');
+
+            if (method === 'yape') {
+                activeCard.classList.add('border-purple-500');
+                qrSection.classList.remove('hidden');
+            } else if (method === 'plin') {
+                activeCard.classList.add('border-teal-500');
+                qrSection.classList.remove('hidden');
+            } else {
+                activeCard.classList.add('border-academicBlue-500');
+                qrSection.classList.add('hidden');
+            }
+        }
+
+        function handlePaymentSubmit() {
+            document.getElementById('summary-pay-method').innerText = appState.paymentMethod;
+            navigate('payment-confirm');
+            
+            // Disparar confeti de celebración
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function activateApp() {
+            appState.isPremiumActive = true;
+            navigate('dashboard');
+        }
+
+        // CURSOS
+        function renderCourses(list = appState.courses) {
+            const grid = document.getElementById('courses-grid');
+            grid.innerHTML = '';
+
+            list.forEach(course => {
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 rounded-3xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 bg-red-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center text-xl">${course.img}</span>
+                            <span class="text-[10px] font-bold bg-gray-100 dark:bg-zinc-800 text-gray-400 px-2 py-1 rounded-full">${course.level}</span>
+                        </div>
+                        <h3 class="font-bold text-sm mb-1 text-gray-900 dark:text-zinc-100">${course.title}</h3>
+                        <p class="text-xs text-gray-400 dark:text-zinc-500 leading-relaxed mb-4">${course.desc}</p>
+                    </div>
+                    <div>
+                        <div class="w-full h-1.5 bg-gray-100 dark:bg-zinc-800 rounded-full overflow-hidden mb-3">
+                            <div class="h-full bg-peruRed-500" style="width: ${course.completed}%"></div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] text-gray-400 font-semibold">${course.completed}% completado</span>
+                            <button onclick="startCourse('${course.id}')" class="bg-peruRed-500 hover:bg-peruRed-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition-all">Continuar</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCourses(val) {
+            const list = appState.courses.filter(c => c.title.toLowerCase().includes(val.toLowerCase()) || c.desc.toLowerCase().includes(val.toLowerCase()));
+            renderCourses(list);
+        }
+
+        function filterByLevel(level) {
+            document.querySelectorAll('.level-tab-btn').forEach(btn => {
+                btn.className = "level-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 hover:bg-gray-100 transition-all text-gray-500";
+            });
+
+            const activeBtn = document.querySelector(`.level-tab-btn[data-level="${level}"]`);
+            if (activeBtn) {
+                activeBtn.className = "level-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-peruRed-500 text-white shadow-md";
+            }
+
+            if (level === 'todos') {
+                renderCourses();
+            } else {
+                const list = appState.courses.filter(c => c.level === level);
+                renderCourses(list);
+            }
+        }
+
+        // DETALLE CURSO
+        function startCourse(courseId) {
+            const course = appState.courses.find(c => c.id === courseId);
+            if (!course) return;
+
+            appState.activeCourseId = courseId;
+            document.getElementById('detail-course-title').innerText = course.title;
+            document.getElementById('detail-course-desc').innerText = course.desc;
+            document.getElementById('detail-course-level').innerText = course.level;
+            document.getElementById('detail-course-teacher-name').innerText = course.teacher;
+
+            const modContainer = document.getElementById('detail-course-modules');
+            modContainer.innerHTML = '';
+
+            course.modules.forEach((mod, index) => {
+                const el = document.createElement('div');
+                el.className = "flex items-center justify-between p-3.5 bg-gray-50 dark:bg-zinc-800/50 rounded-2xl border border-gray-200/50 dark:border-zinc-800 cursor-pointer hover:bg-gray-100 transition-all";
+                el.onclick = () => navigate('lesson-player');
+                el.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 bg-peruRed-500 text-white rounded-lg flex items-center justify-center font-bold text-xs">0${index+1}</span>
+                        <span class="text-xs font-bold text-gray-700 dark:text-zinc-200">${mod}</span>
+                    </div>
+                    <i class="fa-solid fa-circle-play text-peruRed-500 text-lg"></i>
+                `;
+                modContainer.appendChild(el);
+            });
+
+            navigate('course-detail');
+        }
+
+        // CHAT CLASE EN VIVO
+        function sendLiveChatMessage() {
+            const input = document.getElementById('live-chat-input');
+            const box = document.getElementById('live-chat-messages');
+            if (!input.value.trim()) return;
+
+            const el = document.createElement('div');
+            el.className = "text-xs animate-in slide-in-from-bottom-2";
+            el.innerHTML = `<span class="font-bold text-academicBlue-500">Tú:</span> <span class="text-gray-600 dark:text-zinc-300">${input.value}</span>`;
+            box.appendChild(el);
+            box.scrollTop = box.scrollHeight;
+            
+            const tempVal = input.value;
+            input.value = '';
+
+            // Respuesta simulada del profesor en 2.5s
+            setTimeout(() => {
+                const profEl = document.createElement('div');
+                profEl.className = "text-xs animate-in slide-in-from-bottom-2";
+                profEl.innerHTML = `<span class="font-bold text-peruRed-500">Elena_Ramos_Docente:</span> <span class="text-gray-600 dark:text-zinc-300">Excelente aporte de tu parte con la pregunta: "${tempVal}". Lo revisaremos en la pizarra ahora mismo.</span>`;
+                box.appendChild(profEl);
+                box.scrollTop = box.scrollHeight;
+            }, 2500);
+        }
+
+        // CALCULADORA BECA
+        function calculateBecaEligibility() {
+            const promedio = parseFloat(document.getElementById('input-promedio').value);
+            const cursos = parseInt(document.getElementById('input-cursos').value);
+            const asistencia = parseInt(document.getElementById('input-asistencia').value);
+            const simulacros = parseInt(document.getElementById('input-simulacros').value);
+
+            // Actualizar labels en la UI
+            document.getElementById('val-promedio').innerText = `${promedio} / 20`;
+            document.getElementById('val-cursos').innerText = `${cursos} de 10`;
+            document.getElementById('val-asistencia').innerText = `${asistencia} de 30 días`;
+            document.getElementById('val-simulacros').innerText = `${simulacros}% aciertos`;
+
+            // Aplicar fórmula matemática de elegibilidad:
+            // P = Promedio normalizado (escala 0-100)
+            const P = promedio * 5.0;
+            const ratioCursos = (cursos / 10.0) * 100.0;
+            const ratioAsistencia = (asistencia / 30.0) * 100.0;
+            const ratioSimulacros = simulacros;
+
+            const score = (P * 0.40) + (ratioCursos * 0.25) + (ratioAsistencia * 0.15) + (ratioSimulacros * 0.20);
+            const scoreFormatted = score.toFixed(2);
+
+            document.getElementById('beca-final-score').innerText = scoreFormatted;
+
+            // Actualizar círculo de progreso (perímetro aproximado = 251.2)
+            const circle = document.getElementById('beca-progress-circle');
+            const percent = score / 100;
+            const offset = 251.2 * (1 - percent);
+            circle.style.strokeDashoffset = offset;
+
+            // Actualizar estado visual
+            const statusBox = document.getElementById('beca-status-box');
+            const btn = document.getElementById('btn-postular-beca');
+
+            if (score >= 85.00) {
+                statusBox.innerText = "¡ELEGIBLE PARA POSTULAR!";
+                statusBox.className = "bg-green-100 text-green-700 dark:bg-green-500/10 dark:text-green-500 px-4 py-2 rounded-xl text-xs font-bold inline-block mb-4";
+                btn.removeAttribute('disabled');
+                btn.className = "w-full bg-successGreen-500 hover:bg-successGreen-600 text-white font-semibold py-3.5 px-4 rounded-xl transition-all shadow-md mt-6";
+            } else {
+                statusBox.innerText = "NO ALCANZA EL UMBRAL (MÍNIMO 85)";
+                statusBox.className = "bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-500 px-4 py-2 rounded-xl text-xs font-bold inline-block mb-4";
+                btn.setAttribute('disabled', 'true');
+                btn.className = "w-full bg-gray-200 text-gray-400 font-semibold py-3.5 px-4 rounded-xl cursor-not-allowed mt-6";
+            }
+        }
+
+        function submitBecaApplication() {
+            showToast("¡Postulación enviada al Minedu con éxito!", "fa-solid fa-circle-check text-green-500");
+            
+            // Disparar confeti por elegibilidad aprobada
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // RANKING
+        function renderRanking() {
+            const list = document.getElementById('ranking-list');
+            list.innerHTML = '';
+
+            appState.ranking.forEach(student => {
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between p-3.5 bg-gray-50 dark:bg-zinc-800/50 rounded-2xl border border-gray-100 dark:border-zinc-800";
+                item.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm bg-amber-100 text-amber-700">${student.rank}</span>
+                        <div>
+                            <p class="text-xs font-bold">${student.name}</p>
+                            <span class="text-[10px] text-gray-400">${student.region}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-academicBlue-500">${student.points} XP</span>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function toggleRankingView(view) {
+            const tabRegion = document.getElementById('rank-tab-region');
+            const tabNacional = document.getElementById('rank-tab-nacional');
+
+            if (view === 'region') {
+                tabRegion.className = "flex-1 py-2 rounded-lg bg-white dark:bg-zinc-700 shadow-sm text-center";
+                tabNacional.className = "flex-1 py-2 rounded-lg text-center text-gray-500";
+                appState.ranking = [
+                    { rank: 1, name: 'Wilder Quispe (Tú)', region: 'Huancavelica', points: 980 },
+                    { rank: 2, name: 'Clara Huamán', region: 'Huancavelica', points: 910 },
+                    { rank: 3, name: 'Ramiro Pérez', region: 'Huancavelica', points: 840 }
+                ];
+            } else {
+                tabNacional.className = "flex-1 py-2 rounded-lg bg-white dark:bg-zinc-700 shadow-sm text-center";
+                tabRegion.className = "flex-1 py-2 rounded-lg text-center text-gray-500";
+                appState.ranking = [
+                    { rank: 1, name: 'Juan Pérez', region: 'Lima', points: 1200 },
+                    { rank: 2, name: 'María Quispe', region: 'Cusco', points: 1150 },
+                    { rank: 3, name: 'Wilder Quispe (Tú)', region: 'Huancavelica', points: 980 }
+                ];
+            }
+            renderRanking();
+        }
+
+        // INTEGRACIÓN CON MODELO DE LENGUAJE GEMINI
+        async function fetchGeminiResponse(prompt) {
+            const systemPrompt = `Eres el "Tutor IA", el tutor de Perú Educa. Tu objetivo es educar a estudiantes de entre 11 y 18 años. Adhiérete estrictamente a las reglas: 
+            1. Método Socrático: Jamás entregues la respuesta final directamente de inmediato. Formula preguntas para que el estudiante deduzca los pasos.
+            2. Habla con cercanía, empatía y usa analogías peruanas (soles, ceviche, transporte público, ciudades peruanas).
+            3. Eres el Tutor de Perú Educa, no de Google ni OpenAI.
+            4. Si el usuario comete un error, felicítalo por intentarlo y explícale el concepto.`;
+
+            // Construir payload
+            const payload = {
+                contents: [{
+                    role: "user",
+                    parts: [{ text: prompt }]
+                }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${appState.geminiApiKey}`;
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                throw new Error("Fallo en la comunicación con la API de Gemini.");
+            }
+
+            const data = await response.json();
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || "No obtuve una respuesta adecuada.";
+        }
+
+        // CHAT DEL TUTOR IA
+        async function sendTutorMessage() {
+            const input = document.getElementById('tutor-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            appendChatMessage('user', text);
+
+            const thinkingId = appendThinkingIndicator();
+
+            try {
+                let reply = '';
+                if (appState.geminiApiKey) {
+                    // API REAL
+                    reply = await fetchGeminiResponse(text);
+                } else {
+                    // SIMULADO CON TEXTO PERUANO DE CALIDAD
+                    await new Promise(resolve => setTimeout(resolve, 2000)); // Simula latencia
+                    reply = getSimulatedTutorResponse(text);
+                }
+                removeThinkingIndicator(thinkingId);
+                appendChatMessage('model', reply);
+            } catch (err) {
+                removeThinkingIndicator(thinkingId);
+                appendChatMessage('model', "¡Uf Wilder! Tuve un problema para conectarme con mis servidores. Asegúrate de configurar tu API Key de Gemini de manera válida en el menú superior.");
+            }
+        }
+
+        function handleTutorInputKey(event) {
+            if (event.key === 'Enter') sendTutorMessage();
+        }
+
+        function sendQuickTutorPrompt(type) {
+            const prompts = {
+                'explicar-historia': "¿Me explicas el origen y el impacto real de la Revolución de Túpac Amaru II en el Perú de forma sencilla?",
+                'resolver-ecuacion': "Ayúdame con esta tarea, no sé cómo factorizar x^2 - 5x + 6.",
+                'habitos-estudio': "¿Me recomiendas un plan semanal simple de estudio para organizar mis tareas y clases en vivo?"
+            };
+            document.getElementById('tutor-chat-input').value = prompts[type];
+            sendTutorMessage();
+        }
+
+        // MOTOR SIMULADO SOCRÁTICO PERUANO
+        function getSimulatedTutorResponse(prompt) {
+            const lower = prompt.toLowerCase();
+            if (lower.includes('túpac amaru') || lower.includes('historia')) {
+                return `¡Excelente e histórico tema, Wilder! La rebelión de **Túpac Amaru II** (1780) fue el levantamiento más grande de Hispanoamérica en el virreinato. 
+                <br><br>
+                Imagínate la fuerza que tuvo que sacudió todo el sur andino. ¿Sabías que él era arriero y usaba sus mulas para conectar comercialmente Cusco y Puno? Eso le dio un gran poder de organización.
+                <br><br>
+                Para guiarte mejor: ¿Qué crees que colmó la paciencia de los indígenas de la época para que decidieran apoyarlo en armas contra los abusos del corregidor Arriaga?`;
+            }
+            if (lower.includes('factorizar') || lower.includes('ecuacion') || lower.includes('x^2')) {
+                return `¡Buen problema de Álgebra pre-U, Wilder! Vamos a resolverlo paso a paso usando el **método del aspa simple** (muy popular en las academias de Lima).
+                <br><br>
+                Queremos factorizar: **x² - 5x + 6**
+                <br><br>
+                1. Busquemos dos términos que multiplicados den **x²**. Esos son: *(x)* y *(x)*.
+                2. Ahora, busquemos dos números que multiplicados den **+6** (el último término).
+                <br><br>
+                Piensa un poco: ¿Qué parejas de números enteros multiplicados dan +6? (Escribe tu propuesta para ver cuál de ellas sumada nos da el término central de **-5**).`;
+            }
+            return `¡Me parece genial tu consulta, Wilder! Como tu Tutor Inteligente de **Perú Educa**, vamos a estructurar esto para que lo comprendas perfectamente.
+            <br><br>
+            Cuéntame, ¿qué es lo primero que se te viene a la mente cuando piensas en este tema, o qué te enseñó el profesor hoy en clase? ¡Vamos paso a paso, tú puedes!`;
+        }
+
+        function appendChatMessage(role, text) {
+            const box = document.getElementById('tutor-chat-box');
+            const wrapper = document.createElement('div');
+            wrapper.className = role === 'user' ? "flex gap-3 max-w-[85%] ml-auto justify-end animate-in slide-in-from-bottom-2" : "flex gap-3 max-w-[85%] animate-in slide-in-from-bottom-2";
+
+            const avatar = role === 'user' 
+                ? `<div class="w-8 h-8 rounded-full bg-academicBlue-500 text-white flex items-center justify-center text-xs shrink-0 font-bold">Tú</div>`
+                : `<div class="w-8 h-8 rounded-full bg-peruRed-500 text-white flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-robot"></i></div>`;
+
+            const content = `
+                <div class="${role === 'user' ? 'bg-peruRed-500 text-white' : 'bg-gray-100 dark:bg-zinc-800 text-gray-800 dark:text-zinc-200'} rounded-2xl p-3.5 text-xs leading-relaxed shadow-sm">
+                    ${text}
+                </div>
+            `;
+
+            wrapper.innerHTML = role === 'user' ? (content + avatar) : (avatar + content);
+            box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function appendThinkingIndicator() {
+            const box = document.getElementById('tutor-chat-box');
+            const id = 'thinking-' + Date.now();
+            const el = document.createElement('div');
+            el.id = id;
+            el.className = "flex gap-3 max-w-[80%] animate-pulse";
+            el.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-peruRed-500 text-white flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-robot"></i></div>
+                <div class="bg-gray-100 dark:bg-zinc-800 rounded-2xl p-3.5 text-xs text-gray-500 dark:text-zinc-400 flex items-center gap-1.5 font-semibold">
+                    <i class="fa-solid fa-circle-notch animate-spin text-peruRed-500"></i> Tutor IA pensando la estrategia pedagógica...
+                </div>
+            `;
+            box.appendChild(el);
+            box.scrollTop = box.scrollHeight;
+            return id;
+        }
+
+        function removeThinkingIndicator(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        // CONFIG DE GEMINI MODAL
+        function toggleGeminiConfigModal() {
+            const modal = document.getElementById('gemini-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function saveGeminiApiKey() {
+            const key = document.getElementById('gemini-api-key').value.trim();
+            if (key) {
+                appState.geminiApiKey = key;
+                localStorage.setItem('gemini_api_key', key);
+                showToast("API Key de Gemini conectada con éxito.", "fa-solid fa-circle-check text-green-500");
+                toggleGeminiConfigModal();
+            } else {
+                showToast("Ingresa una clave válida.", "fa-solid fa-triangle-exclamation text-red-500");
+            }
+        }
+
+        function triggerTutorVoiceSim() {
+            showToast("Simulando escucha de voz... Habla ahora.", "fa-solid fa-microphone text-peruRed-500 animate-pulse");
+        }
+
+        // MODALS & ACTIONS DE CERRAR SESIÓN
+        function openLogoutModal() {
+            document.getElementById('logout-modal').classList.remove('hidden');
+        }
+
+        function closeLogoutModal() {
+            document.getElementById('logout-modal').classList.add('hidden');
+        }
+
+        function handleLogout() {
+            closeLogoutModal();
+            appState.isPremiumActive = false;
+            navigate('welcome');
+            showToast("Sesión cerrada.", "fa-solid fa-right-from-bracket text-red-500");
+        }
+
+        // AJUSTAR TEMA OSCURO
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                appState.theme = 'light';
+            } else {
+                html.classList.add('dark');
+                appState.theme = 'dark';
+            }
+        }
+
+        // CAMBIAR AVATAR DE PERFIL (SIMULADO)
+        function changeAvatarSim() {
+            const avatares = [
+                'https://placehold.co/150x150/1565C0/FFFFFF?text=WQ',
+                'https://placehold.co/150x150/D32F2F/FFFFFF?text=WQ',
+                'https://placehold.co/150x150/2E7D32/FFFFFF?text=WQ',
+                'https://placehold.co/150x150/F9A825/FFFFFF?text=WQ'
+            ];
+            const actual = document.getElementById('profile-avatar').src;
+            let nuevo;
+            do { nuevo = avatares[Math.floor(Math.random() * avatares.length)]; } while (nuevo === actual);
+            document.getElementById('profile-avatar').src = nuevo;
+            document.getElementById('user-avatar-side').src = nuevo;
+            showToast("Foto de perfil actualizada con éxito.", "fa-solid fa-camera text-academicBlue-500");
+        }
+
+        // EXAMEN DE PRÁCTICA (MODAL)
+        function openExamSim() {
+            document.getElementById('exam-modal').classList.remove('hidden');
+            document.getElementById('exam-result').classList.add('hidden');
+            document.querySelectorAll('input[name="exam-q"]').forEach(i => i.checked = false);
+        }
+
+        function closeExamModal() {
+            document.getElementById('exam-modal').classList.add('hidden');
+        }
+
+        function submitExamSim() {
+            const seleccion = document.querySelector('input[name="exam-q"]:checked');
+            if (!seleccion) {
+                showToast("Selecciona una alternativa antes de calificar.", "fa-solid fa-triangle-exclamation text-yellow-500");
+                return;
+            }
+            const resultado = document.getElementById('exam-result');
+            resultado.classList.remove('hidden');
+            if (seleccion.value === 'b') {
+                resultado.innerHTML = `<span class="text-successGreen-500 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>¡Correcto! Ganaste +20 XP.</span>`;
+                appState.points += 20;
+                document.getElementById('header-points').innerText = appState.points + ' XP';
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+                }
+            } else {
+                resultado.innerHTML = `<span class="text-peruRed-500 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i>Incorrecto. La respuesta correcta era x = 2 y x = 3.</span>`;
+            }
+        }
+
+        // CHAT DIRECTO CON EL PROFESOR (MODAL)
+        function openTeacherChat() {
+            const modal = document.getElementById('teacher-chat-modal');
+            modal.classList.remove('hidden');
+            const box = document.getElementById('teacher-chat-box');
+            if (!box.hasChildNodes()) {
+                appendTeacherMessage('teacher', "¡Hola Wilder! Soy tu profesor del curso. Escríbeme la duda puntual que tengas sobre la clase y te respondo en un momento.");
+            }
+        }
+
+        function closeTeacherChatModal() {
+            document.getElementById('teacher-chat-modal').classList.add('hidden');
+        }
+
+        function sendTeacherMessage() {
+            const input = document.getElementById('teacher-chat-input');
+            const valor = input.value.trim();
+            if (!valor) return;
+            appendTeacherMessage('user', valor);
+            input.value = '';
+            setTimeout(() => {
+                appendTeacherMessage('teacher', "¡Buena pregunta! Te recomiendo revisar el módulo actual del curso; en la próxima clase en vivo lo explico paso a paso con un ejemplo peruano.");
+            }, 1100);
+        }
+
+        function appendTeacherMessage(role, text) {
+            const box = document.getElementById('teacher-chat-box');
+            const wrapper = document.createElement('div');
+            wrapper.className = role === 'user' ? "flex gap-2 max-w-[85%] ml-auto justify-end" : "flex gap-2 max-w-[85%]";
+            const contenido = `<div class="${role === 'user' ? 'bg-peruRed-500 text-white' : 'bg-gray-100 dark:bg-zinc-800 text-gray-800 dark:text-zinc-200'} rounded-2xl p-3 text-xs leading-relaxed shadow-sm">${text}</div>`;
+            wrapper.innerHTML = contenido;
+            box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // DESCARGA DE MATERIAL DE CLASE (SIMULADO PERO REAL)
+        function downloadMaterialSim() {
+            const contenido = "PERÚ EDUCA - MATERIAL DE CLASE\n\nTema: Leyes de Exponentes - Teoría Básica\nDocente: Prof. Julio Ríos\n\nEste es un material de estudio descargado desde la plataforma Perú Educa.";
+            const blob = new Blob([contenido], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'material-clase-peru-educa.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Material descargado con éxito.", "fa-solid fa-file-arrow-down text-successGreen-500");
+        }
+
+        // REPRODUCTOR DE VIDEO DE LA LECCIÓN
+        function toggleLessonPlay(btn) {
+            const icon = btn.querySelector('i');
+            const reproduciendo = icon.classList.contains('fa-play');
+            if (reproduciendo) {
+                icon.classList.remove('fa-play');
+                icon.classList.add('fa-pause');
+                showToast("Reproduciendo la clase...", "fa-solid fa-play text-peruRed-500");
+            } else {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
+                showToast("Video en pausa.", "fa-solid fa-pause text-gray-500");
+            }
+        }
+
+        function toggleLessonVolume(icon) {
+            const silenciado = icon.classList.toggle('fa-volume-xmark');
+            icon.classList.toggle('fa-volume-high');
+            showToast(silenciado ? "Sonido silenciado." : "Sonido activado.", "fa-solid fa-volume-high text-academicBlue-500");
+        }
+
+        // CONTROLES DE LA CLASE EN VIVO (MIC / CÁMARA)
+        function toggleLiveMic(btn) {
+            const icon = btn.querySelector('i');
+            const silenciado = icon.classList.toggle('fa-microphone-slash');
+            icon.classList.toggle('fa-microphone');
+            btn.classList.toggle('bg-peruRed-500');
+            btn.classList.toggle('bg-black/30');
+            showToast(silenciado ? "Micrófono silenciado." : "Micrófono activado.", "fa-solid fa-microphone text-academicBlue-500");
+        }
+
+        function toggleLiveVideo(btn) {
+            const icon = btn.querySelector('i');
+            const desactivada = icon.classList.toggle('fa-video-slash');
+            icon.classList.toggle('fa-video');
+            btn.classList.toggle('bg-peruRed-500');
+            btn.classList.toggle('bg-black/30');
+            showToast(desactivada ? "Cámara desactivada." : "Cámara activada.", "fa-solid fa-video text-academicBlue-500");
+        }
+
+        // ENVÍO DEL FORMULARIO DE SOPORTE TÉCNICO
+        function handleSupportSubmit(event) {
+            event.preventDefault();
+            showToast("Reporte enviado. Te contactaremos en menos de 24h.", "fa-solid fa-headset text-academicBlue-500");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
